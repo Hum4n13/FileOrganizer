@@ -1,52 +1,57 @@
 
 # FileOrganizer
 
-A Python utility for organizing files into categories based on their extensions.
+**FileOrganizer** — консольная программа на Python для автоматической сортировки файлов по категориям на основе их расширений.
 
-## Features
+Программа позволяет наводить порядок в папках, настраивать собственные категории, просматривать предполагаемые изменения перед сортировкой и отменять выполненные операции.
 
-- Automatic file sorting by extension.
-- Customizable categories through `categories.json`.
-- Preview of file sorting before execution.
-- Automatic renaming when files with the same name already exist.
-- Sorting history stored separately for each directory.
-- Ability to view individual sorting sessions.
-- Undo the latest sorting or a specific sorting session.
-- Protection against overwriting existing files during restoration.
-- Basic error handling for damaged or unavailable history files.
+## Возможности
 
-## Requirements
+- Автоматическая сортировка файлов по расширениям.
+- Настройка категорий через `categories.json`.
+- Предварительный просмотр сортировки без перемещения файлов.
+- Автоматическое создание уникальных имён при совпадении файлов.
+- Отдельная история сортировок для каждой обрабатываемой папки.
+- Просмотр истории и подробностей отдельных сортировок.
+- Отмена последней сортировки или любой выбранной сортировки.
+- Защита от перезаписи файлов при восстановлении.
+- Обработка ошибок при чтении и сохранении истории.
 
-- Windows
-- Python 3.10 or newer
+## Требования
 
-No external Python packages are currently required.
+- Windows.
+- Python 3.10 или новее.
 
-## Installation
+Дополнительные библиотеки Python не требуются.
 
-1. Download or clone this repository.
-2. Make sure Python is installed.
-3. Run `FileOrganizer.py`.
+## Установка и запуск
 
-## Usage
+1. Скачайте или клонируйте репозиторий.
+2. Убедитесь, что Python установлен.
+3. Запустите файл `FileOrganizer.py`.
 
-1. Start the program.
-2. Enter the path to the directory you want to organize.
-3. Review the sorting preview.
-4. Choose one of the available actions:
+## Использование
 
-| Option | Action |
+После запуска программы:
+
+1. Укажите путь к папке, файлы которой необходимо отсортировать.
+2. Просмотрите предварительный результат сортировки.
+3. Выберите нужное действие.
+
+### Доступные действия
+
+| Пункт | Действие |
 |---|---|
-| 1 | Sort files |
-| 2 | Preview only |
-| 3 | Undo the latest sorting |
-| 4 | View sorting history and undo a selected session |
+| 1 | Выполнить сортировку файлов |
+| 2 | Только предварительный просмотр |
+| 3 | Отменить последнюю сортировку |
+| 4 | Просмотреть историю сортировок и отменить выбранную |
 
-## Custom Categories
+## Настройка категорий
 
-Categories are configured in `categories.json`.
+Категории задаются в файле `categories.json`, который находится рядом с программой.
 
-Example:
+Пример конфигурации:
 
 ```json
 {
@@ -60,22 +65,34 @@ Example:
 }
 ```
 
-Files with unrecognized extensions are placed in the `Other` category.
+Можно добавлять собственные категории и расширения.
 
-## Data Storage
+Файлы с неизвестными расширениями помещаются в категорию `Other`.
 
-Application data is stored separately from the directories being organized.
+## Хранение данных
 
-On Windows, the application uses:
+История сортировок хранится отдельно от обрабатываемых папок.
+
+В Windows используется следующая директория:
 
 `%LOCALAPPDATA%/FileOrganizer/`
 
-The storage contains sorting history, backups and other application data.
+В ней программа хранит историю операций и резервные копии старых журналов.
 
-## Project Status
+Для каждой обрабатываемой папки создаётся отдельный файл истории. Это позволяет независимо отслеживать и отменять сортировки в разных директориях.
 
-This project is under development.
+## Структура проекта
 
-## License
+- `FileOrganizer.py` — основной код программы.
+- `storage.py` — управление хранилищем и файлами истории.
+- `categories.json` — настройки категорий и расширений.
+- `FileOrganizer.pyproj` — файл проекта Visual Studio.
+- `.gitignore` — список файлов, исключённых из Git.
 
-Not specified yet.
+## Статус разработки
+
+Проект находится в разработке. Текущая версия поддерживает основные операции сортировки, просмотр истории и восстановление файлов.
+
+## Лицензия
+
+Лицензия пока не определена.
