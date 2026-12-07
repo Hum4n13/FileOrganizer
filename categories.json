@@ -1,5 +1,5 @@
 {
-    "Images": [ ".jpg", ".jpeg", ".png", ".webp", ".gif", ".kra", ".ai" ],
+    "Images": [ ".jpg", ".jpeg", ".png", ".webp", ".gif" ],
     "Documents": [ ".pdf", ".docx", ".txt", ".xlsx", ".csv" ],
     "Archives": [ ".zip", ".rar", ".7z" ],
     "Audio": [ ".mp3", ".wav", ".flac" ],
